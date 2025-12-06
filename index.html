@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعة الشاملة - معلم حاسب آلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .answer-box {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .answer-box.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .8; }
+        }
+        .pulse-anim {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .developer-footer {
+            background: linear-gradient(to right, #1e293b, #0f172a);
+            color: #94a3b8;
+        }
+        .pro-response {
+            border-right: 4px solid #10b981; /* Green for pro tip */
+            background-color: #f0fdf4;
+        }
+    </style>
+</head>
+<body class="pb-6">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white p-8 shadow-2xl mb-8 rounded-b-[3rem]">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-3 tracking-wide">المراجعة النهائية الشاملة</h1>
+            <p class="text-slate-300 text-xl font-semibold">تربية ميداني - تخصص حاسب آلي</p>
+            <div class="mt-6 inline-flex items-center bg-slate-800 bg-opacity-70 px-5 py-2 rounded-full border border-slate-600 shadow-inner">
+                <i data-lucide="mic" class="ml-2 w-5 h-5 text-green-400"></i>
+                <span class="text-sm font-bold text-green-100">كيف تجيب باحترافية وثقة أمام الدكاترة؟</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 max-w-5xl">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10 sticky top-4 z-50 bg-white/80 p-3 rounded-2xl backdrop-blur-md shadow-lg border border-gray-100" id="tabs">
+            <button onclick="filterQuestions('lecture')" class="tab-btn active bg-red-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-red-700 pulse-anim text-sm md:text-base">أسئلة المحاضرة (هام)</button>
+            <button onclick="filterQuestions('cs')" class="tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base">تخصص الحاسب</button>
+            <button onclick="filterQuestions('situations')" class="tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base">مواقف (ماذا لو؟)</button>
+            <button onclick="filterQuestions('general')" class="tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base">أسئلة تربوية</button>
+            <button onclick="filterQuestions('all')" class="tab-btn bg-indigo-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-indigo-700 text-sm md:text-base">عرض الكل</button>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="questions-container" class="space-y-6">
+            
+            <!-- SECTION 1: LECTURE QUESTIONS -->
+            
+            <div class="question-card lecture bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-red-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 p-2 rounded-lg text-red-600"><i data-lucide="target" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي معادلة صياغة الهدف السلوكي الصحيحة؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <!-- Professional Response Script -->
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "يا دكتور، صياغة الهدف السلوكي الدقيق تعتمد على معادلة أساسية تتكون من <span class="text-red-600">6 أركان</span> وهي: أن + الفعل السلوكي المضارع + الطالب + المحتوى العلمي + شرط الأداء + معيار الأداء."
+                        </p>
+                    </div>
+                    
+                    <!-- Content Details -->
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <p class="font-bold text-gray-700 mb-2">مثال تطبيقي (حاسب آلي):</p>
+                        <p class="bg-white p-3 rounded-lg border border-gray-200 text-center text-indigo-700 font-mono text-sm md:text-base">
+                            "أن يعدد الطالب وحدات الإدخال كما وردت بالكتاب المدرسي بنسبة خطأ 0%."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card lecture bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-red-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 p-2 rounded-lg text-red-600"><i data-lucide="layers" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي مجالات الأهداف؟ اذكر مثالاً لكل نوع.</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "تنقسم الأهداف إلى ثلاثة مجالات رئيسية تتكامل لتكوين شخصية المتعلم، وهي المجال المعرفي، والمهاري، والوجداني."
+                        </p>
+                    </div>
+
+                    <div class="grid gap-3">
+                        <div class="flex items-start bg-blue-50 p-3 rounded-lg">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded ml-3 mt-1">عقلي</span>
+                            <div>
+                                <strong class="block text-blue-900">1. المجال المعرفي:</strong>
+                                <span class="text-blue-800">مثال: أن يعرف الطالب مفهوم الحوسبة السحابية.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-green-50 p-3 rounded-lg">
+                            <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded ml-3 mt-1">نفسحركي</span>
+                            <div>
+                                <strong class="block text-green-900">2. المجال المهاري:</strong>
+                                <span class="text-green-800">مثال: أن يصمم الطالب قاعدة بيانات باستخدام Access.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-pink-50 p-3 rounded-lg">
+                            <span class="bg-pink-600 text-white text-xs font-bold px-2 py-1 rounded ml-3 mt-1">انفعالي</span>
+                            <div>
+                                <strong class="block text-pink-900">3. المجال الوجداني:</strong>
+                                <span class="text-pink-800">مثال: أن يقدر الطالب أهمية الحفاظ على سرية البيانات.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card lecture bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-red-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 p-2 rounded-lg text-red-600"><i data-lucide="lightbulb" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي استراتيجيات التدريس المناسبة للحاسب؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "أعتمد يا دكتور في تدريس الحاسب على التنوع، ولكن أهم استراتيجية هي <strong>'البيان العملي' (Demonstration)</strong> نظراً لطبيعة المادة العملية، بالإضافة لاستراتيجيات أخرى حسب الموقف."
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white border border-gray-200 p-4 rounded-xl shadow-sm">
+                            <strong class="text-indigo-600 block mb-1">1. البيان العملي:</strong>
+                            <p class="text-sm text-gray-600">أنفذ الخطوات أمام الطلاب (Data Show) ثم يطبقون خلفي.</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 p-4 rounded-xl shadow-sm">
+                            <strong class="text-indigo-600 block mb-1">2. التعلم التعاوني:</strong>
+                            <p class="text-sm text-gray-600">أقسمهم مجموعات عند قلة الأجهزة أو المشاريع الكبيرة.</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 p-4 rounded-xl shadow-sm">
+                            <strong class="text-indigo-600 block mb-1">3. حل المشكلات:</strong>
+                            <p class="text-sm text-gray-600">أعطيهم كوداً خاطئاً وأطلب منهم اكتشاف الخطأ وتصحيحه.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card lecture bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-red-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-100 p-2 rounded-lg text-red-600"><i data-lucide="check-square" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي أنواع التقويم؟ (سؤال جوهري)</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "عملية التقويم عندي مستمرة طوال الحصة وتنقسم لثلاثة مراحل: تقويم قبلي، وبنائي، وختامي."
+                        </p>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <div class="bg-gray-100 p-1 rounded ml-3"><span class="font-bold text-gray-600">1</span></div>
+                            <p><strong>تقويم مبدئي (قبلي):</strong> في التمهيد لقياس الخلفية المعرفية.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-red-100 p-1 rounded ml-3"><span class="font-bold text-red-600">2</span></div>
+                            <p><strong>تقويم بنائي (تكويني):</strong> <span class="text-red-500 text-sm">(الأهم)</span> يحدث أثناء الشرح للتأكد من فهم كل خطوة قبل الانتقال للتالية.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-gray-100 p-1 rounded ml-3"><span class="font-bold text-gray-600">3</span></div>
+                            <p><strong>تقويم نهائي (ختامي):</strong> في نهاية الحصة لقياس مدى تحقق الأهداف ككل.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 2: CS SPECIALIZATION -->
+
+            <div class="question-card cs bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-indigo-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600"><i data-lucide="cpu" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي مهام معلم الحاسب (الخاصة)؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "معلم الحاسب يا دكتور متعدد المهام، فأنا أقوم بثلاثة أدوار: دور تربوي كمعلم، ودور إداري كمسؤول عن العهدة، ودور فني كمسؤول صيانة أولية."
+                        </p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                        <ul class="space-y-2 text-indigo-900">
+                            <li>• <strong>مهام تدريسية:</strong> التحضير، الشرح، إدارة الفصل.</li>
+                            <li>• <strong>مهام إدارية:</strong> سجلات المعمل، الحضور والغياب، جرد العهدة.</li>
+                            <li>• <strong>مهام فنية:</strong> تأمين الأجهزة، تنزيل البرامج، الصيانة البسيطة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card cs bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-indigo-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هو "سجل الأعطال" وكيف تتعامل معه؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "هو وثيقة رسمية لضمان حق المدرسة وحقي. عند حدوث عطل، لا أحاول إصلاحه عشوائياً، بل أسجله فوراً بتاريخه ووصفه لإبالغ المختص."
+                        </p>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">محتويات الجدول في السجل:</p>
+                    <div class="overflow-x-auto rounded-lg border border-gray-200">
+                        <table class="min-w-full text-sm text-center">
+                            <thead class="bg-gray-50 text-gray-700"><tr><th class="p-2 border-l">رقم الجهاز</th><th class="p-2 border-l">تاريخ العطل</th><th class="p-2 border-l">وصف العطل</th><th class="p-2 border-l">الإجراء</th><th class="p-2">تاريخ الإصلاح</th></tr></thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card cs bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-indigo-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600"><i data-lucide="shield-alert" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي احتياطات الأمن والسلامة في المعمل؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي المقترح:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "أطبق قواعد صارمة، أهمها منع المأكولات والمشروبات تماماً، والتأكد من سلامة التوصيلات الكهربائية، والتأكد من إغلاق الأجهزة وفصل التيار الرئيسي قبل المغادرة."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SITUATIONAL QUESTIONS -->
+
+            <div class="question-card situations bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-yellow-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-yellow-100 p-2 rounded-lg text-yellow-600"><i data-lucide="zap-off" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">موقف: انقطع التيار الكهربائي أثناء الحصة العملية؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد الاحترافي:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "أتحلى بالهدوء التام للحفاظ على انضباط الفصل، وفوراً أحول مسار الدرس من (تطبيق عملي) إلى (شرح نظري ومناقشة) باستخدام السبورة العادية، ولا أسمح بإهدار وقت الحصة."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card situations bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-yellow-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-yellow-100 p-2 rounded-lg text-yellow-600"><i data-lucide="alert-triangle" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">موقف: طالب مشاغب يعبث بالجهاز أو يحذف ملفات؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد الاحترافي:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "وقائياً: أنا أستخدم برامج تجميد (Deep Freeze). علاجياً: أتعامل بحزم متدرج: نظرة، ثم تنبيه لفظي، ثم إبعاده عن الجهاز مؤقتاً، ولا أطرده أبداً خارج المعمل لأن سلامته مسؤوليتي."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card situations bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-yellow-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-yellow-100 p-2 rounded-lg text-yellow-600"><i data-lucide="users" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: كيف تتعامل مع الفروق الفردية في المعمل؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد الاحترافي:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "من خلال التنويع في األسئلة والأنشطة، واستراتيجية 'التعلم بالأقران'، حيث أجعل الطالب المتميز يساعد زميله المتعثر تحت إشرافي."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: GENERAL & PREP -->
+
+            <div class="question-card general bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-green-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-green-100 p-2 rounded-lg text-green-600"><i data-lucide="book" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: مما يتكون دفتر التحضير (خطة الدرس)؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد المختصر المفيد:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "يتكون من البيانات الروتينية (التاريخ والفصل)، ثم الأهداف، الوسائل، الاستراتيجيات، التمهيد، العرض (خطوات الدرس)، التقويم، وأخيراً الواجب المنزلي."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card general bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 cursor-pointer flex justify-between items-center bg-gradient-to-r from-green-50 to-white" onclick="toggleAnswer(this)">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-green-100 p-2 rounded-lg text-green-600"><i data-lucide="trending-up" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold text-gray-800">س: ما هي مراحل التربية العملية؟</h3>
+                    </div>
+                    <i data-lucide="chevron-down" class="text-gray-400 transition-transform duration-300"></i>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="pro-response p-4 rounded-xl mb-6 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i data-lucide="message-square" class="w-4 h-4 ml-2"></i> الرد النموذجي:
+                        </h4>
+                        <p class="text-gray-900 font-medium text-lg leading-8">
+                            "تمر التربية العملية بثلاث مراحل متدرجة: مرحلة المشاهدة والملاحظة، ثم مرحلة المشاركة الجزئية، وأخيراً مرحلة التدريس المنفرد لتحمل المسؤولية كاملة."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Developer Footer -->
+    <footer class="developer-footer mt-20 text-center py-8 border-t-4 border-indigo-500">
+        <div class="container mx-auto px-4">
+            <div class="inline-block p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <p class="text-xl font-bold text-white mb-3 tracking-wide">
+                    <i data-lucide="code" class="inline-block w-6 h-6 ml-2 align-middle text-indigo-400"></i>
+                    تمت برمجة وتطوير هذا الموقع بواسطة المبرمج: <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 font-extrabold text-2xl">إسماعيل سيد</span>
+                </p>
+                <p class="text-slate-400 font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="heart" class="w-5 h-5 text-red-500 fill-current"></i>
+                    الهدف: مساعدة الطلاب فقط لوجه الله تعالى
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Filter Function
+        function filterQuestions(category) {
+            const cards = document.querySelectorAll('.question-card');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            // Update Buttons Styles
+            btns.forEach(btn => {
+                const btnText = btn.textContent;
+                btn.className = 'tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base cursor-pointer'; // Reset
+                
+                if(btn.getAttribute('onclick').includes(category)) {
+                    // Active State
+                    if (category === 'lecture') {
+                        btn.className = 'tab-btn active bg-red-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-red-700 pulse-anim text-sm md:text-base cursor-pointer transform scale-105';
+                    } else if (category === 'all') {
+                        btn.className = 'tab-btn active bg-indigo-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-indigo-700 text-sm md:text-base cursor-pointer transform scale-105';
+                    } else {
+                        btn.className = 'tab-btn active bg-indigo-500 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-indigo-600 text-sm md:text-base cursor-pointer transform scale-105';
+                    }
+                }
+            });
+
+            // Show/Hide Cards
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle Answer Function
+        function toggleAnswer(header) {
+            const answerBox = header.nextElementSibling;
+            const icon = header.querySelector('svg');
+            
+            if (answerBox.classList.contains('show')) {
+                answerBox.classList.remove('show');
+                icon.style.transform = 'rotate(0deg)';
+                header.classList.remove('bg-opacity-100'); 
+            } else {
+                answerBox.classList.add('show');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
