@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعة الشاملة - معلم حاسب آلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .answer-box {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .answer-box.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .8; }
+        }
+        .pulse-anim {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .developer-footer {
+            background: linear-gradient(to right, #1e293b, #0f172a);
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="pb-6">
+
+    <!-- Header -->
+    <header class="bg-indigo-800 text-white p-8 shadow-xl mb-8 rounded-b-3xl">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-3">المراجعة النهائية الشاملة</h1>
+            <p class="text-indigo-200 text-xl font-semibold">تربية ميداني - تخصص حاسب آلي</p>
+            <div class="mt-6 inline-flex items-center bg-indigo-900 bg-opacity-50 px-4 py-2 rounded-lg border border-indigo-500/30">
+                <i data-lucide="book-open" class="ml-2 w-5 h-5 text-yellow-400"></i>
+                <span class="text-sm">بنك الأسئلة المتوقعة بنسبة 100%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 max-w-5xl">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8 sticky top-4 z-50 bg-slate-100/90 p-2 rounded-xl backdrop-blur-sm" id="tabs">
+            <button onclick="filterQuestions('lecture')" class="tab-btn active bg-red-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-red-700 pulse-anim text-sm md:text-base">أسئلة المحاضرة</button>
+            <button onclick="filterQuestions('cs')" class="tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base">تخصص الحاسب</button>
+            <button onclick="filterQuestions('situations')" class="tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base">مواقف (ماذا لو؟)</button>
+            <button onclick="filterQuestions('general')" class="tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base">أسئلة تربوية</button>
+            <button onclick="filterQuestions('all')" class="tab-btn bg-indigo-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-indigo-700 text-sm md:text-base">عرض الكل</button>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="questions-container" class="space-y-4">
+            
+            <!-- SECTION 1: LECTURE QUESTIONS (THE MOST CRITICAL) -->
+            
+            <div class="question-card lecture bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-red-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-red-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي معادلة صياغة الهدف السلوكي الصحيحة؟ (سؤال أساسي)</h3>
+                    <div class="bg-red-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-red-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <p class="font-bold text-indigo-700 mb-3 text-lg">المعادلة هي:</p>
+                    <div class="text-center bg-gray-50 p-4 rounded-lg border border-dashed border-gray-300 mb-4 font-mono text-sm md:text-base">
+                        <strong>أن + الفعل السلوكي (مضارع) + الطالب + المحتوى العلمي + شرط الأداء + معيار الأداء</strong>
+                    </div>
+                    <div class="bg-indigo-50 p-3 rounded border-r-4 border-indigo-500">
+                        <p class="font-bold text-indigo-900">مثال تطبيقي في الحاسب:</p>
+                        <p class="text-indigo-800 mt-1">"أن يعدد الطالب وحدات الإدخال كما وردت بالكتاب المدرسي بنسبة خطأ 0%."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card lecture bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-red-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-red-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي مجالات الأهداف؟ اذكر مثالاً لكل نوع في منهج الحاسب.</h3>
+                    <div class="bg-red-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-red-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded ml-2 mt-1">معرفي</span>
+                            <div>
+                                <strong class="block text-gray-900">المجال العقلي (التذكر والفهم):</strong>
+                                <span class="text-sm text-gray-600">مثال: أن يعرف الطالب مفهوم الحوسبة السحابية.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded ml-2 mt-1">مهاري</span>
+                            <div>
+                                <strong class="block text-gray-900">المجال النفسحركي (الأداء والعمل):</strong>
+                                <span class="text-sm text-gray-600">مثال: أن يصمم الطالب قاعدة بيانات باستخدام Access.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-pink-100 text-pink-800 text-xs font-bold px-2 py-1 rounded ml-2 mt-1">وجداني</span>
+                            <div>
+                                <strong class="block text-gray-900">المجال الانفعالي (القيم والمشاعر):</strong>
+                                <span class="text-sm text-gray-600">مثال: أن يحرص الطالب على أخلاقيات التعامل مع الإنترنت.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question-card lecture bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-red-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-red-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي استراتيجيات التدريس المناسبة للحاسب؟</h3>
+                    <div class="bg-red-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-red-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-indigo-600">1. البيان العملي (Demonstration):</strong>
+                            <p class="text-sm mt-1">أهم استراتيجية. المعلم ينفذ الخطوات أمام الطلاب (على Data Show) ثم يطبقون خلفه.</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-indigo-600">2. التعلم التعاوني:</strong>
+                            <p class="text-sm mt-1">تقسيم الطلاب لمجموعات (خاصة لو الأجهزة قليلة)، كل مجموعة لها قائد ومهمة محددة.</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-indigo-600">3. حل المشكلات:</strong>
+                            <p class="text-sm mt-1">إعطاء كود به خطأ أو معادلة Excel ناقصة وطلب تصحيحها.</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-indigo-600">4. التعلم الذاتي:</strong>
+                            <p class="text-sm mt-1">البحث عن معلومة على الإنترنت أو استخدام برامج تعليمية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card lecture bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-red-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-red-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي أنواع التقويم؟ (هام جداً)</h3>
+                    <div class="bg-red-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-red-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>تقويم مبدئي (قبلي):</strong> أسئلة في بداية الحصة (التمهيد) لقياس الخلفية المعرفية.</li>
+                        <li><strong>تقويم بنائي (تكويني):</strong> <span class="text-red-600 font-bold">أخطر نوع</span>، يحدث أثناء الشرح (مثلاً: بعد شرح دالة Sum أطلب تطبيقها فوراً قبل الانتقال لدالة Max) للتأكد من الفهم أولاً بأول.</li>
+                        <li><strong>تقويم نهائي (ختامي):</strong> في نهاية الحصة أو الوحدة، لقياس مدى تحقق الأهداف (سؤال عملي أو نظري).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 2: CS SPECIALIZATION (Tasks & Lab) -->
+
+            <div class="question-card cs bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-indigo-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-indigo-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي مهام معلم الحاسب (أقسام المهام)؟</h3>
+                    <div class="bg-indigo-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-indigo-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <p class="mb-2">أنت لست معلماً فقط، أنت 3 شخصيات في واحد:</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 ml-2 text-green-500"></i> <strong>مهام تدريسية:</strong> (تحضير، شرح، تقويم).</li>
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 ml-2 text-green-500"></i> <strong>مهام إدارية:</strong> (دفتر الحضور، سجل الأعطال، جرد المعمل).</li>
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 ml-2 text-green-500"></i> <strong>مهام فنية:</strong> (صيانة خفيفة، تنزيل ويندوز، حماية الأجهزة من الفيروسات).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question-card cs bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-indigo-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-indigo-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي محتويات سجل الأعطال؟ وكيف تستخدمه؟</h3>
+                    <div class="bg-indigo-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-indigo-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <p>يعتبر وثيقة رسمية للمعمل، ويحتوي على جدول به:</p>
+                    <div class="overflow-x-auto mt-2 mb-2">
+                        <table class="min-w-full text-sm text-center border">
+                            <thead class="bg-gray-100"><tr><th class="border p-1">رقم الجهاز</th><th class="border p-1">تاريخ العطل</th><th class="border p-1">وصف العطل</th><th class="border p-1">الإجراء المتخذ</th><th class="border p-1">تاريخ الإصلاح</th></tr></thead>
+                        </table>
+                    </div>
+                    <p class="text-sm text-gray-600">يستخدم لإخلاء مسؤوليتك في حالة تعطل الأجهزة، ويتابعه موجه الحاسب.</p>
+                </div>
+            </div>
+
+            <div class="question-card cs bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-indigo-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-indigo-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي احتياطات الأمن والسلامة داخل المعمل؟</h3>
+                    <div class="bg-indigo-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-indigo-500 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>التأكد من سالمة التوصيلات الكهربائية (الأسلاك معزولة).</li>
+                        <li>وجود طفايات حريق صالحة.</li>
+                        <li>التهوية الجيدة للمعمل.</li>
+                        <li>منع الطلاب من إدخال المأكولات والمشروبات (أخطر نقطة).</li>
+                        <li>التأكد من غلق الأجهزة (Shut Down) وفصل التيار الرئيسي (المحبس) قبل المغادرة.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SITUATIONAL QUESTIONS (Tricky) -->
+
+            <div class="question-card situations bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-yellow-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-yellow-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">موقف: ماذا تفعل إذا انقطع التيار الكهربائي أثناء حصة الحاسب؟</h3>
+                    <div class="bg-yellow-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-yellow-600 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <p class="font-bold">الإجابة النموذجية:</p>
+                    <ol class="list-decimal list-inside mt-2 space-y-1">
+                        <li>أحافظ على هدوء الطلاب وانضباطهم في أماكنهم.</li>
+                        <li>أحول الدرس فوراً من "عملي" إلى "نظري" (شرح المفاهيم، مناقشة، عصف ذهني).</li>
+                        <li>أستخدم السبورة العادية للشرح والرسم التوضيحي للواجهات.</li>
+                        <li>إذا عاد التيار، نستكمل التطبيق، وإذا لم يعد، يتم ترحيل التطبيق للحصة القادمة.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="question-card situations bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-yellow-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-yellow-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">موقف: طالب مشاغب يعبث بالجهاز أو يحذف ملفات النظام؟</h3>
+                    <div class="bg-yellow-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-yellow-600 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>وقائياً:</strong> أكون قد قمت بتنزيل برنامج تجميد النظام (Deep Freeze) لحماية الأجهزة.</li>
+                        <li><strong>علاجياً:</strong> أنبه الطالب بحدة وبشكل فردي، وأبعده عن الجهاز مؤقتاً (يجلس للمشاهدة فقط).</li>
+                        <li><strong>تربوياً:</strong> لا أطرده خارج المعمل (مسؤولية قانونية)، بل أكلفه بمهمة أخرى أو أخصم درجات السلوك.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="question-card situations bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-yellow-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-yellow-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: كيف تتعامل مع الفروق الفردية في المعمل؟</h3>
+                    <div class="bg-yellow-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-yellow-600 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <p>عن طريق:</p>
+                    <ul class="list-disc list-inside mt-2">
+                        <li><strong>التنويع في الأسئلة:</strong> أسئلة سهلة للمستويات الضعيفة وأسئلة تحدي للمتفوقين.</li>
+                        <li><strong>التعلم بالأقران:</strong> أجعل الطالب المتميز (الذي أنهى التدريب بسرعة) يساعد زميله المتعثر (تحت إشرافي).</li>
+                        <li><strong>أنشطة إثرائية:</strong> تكليفات إضافية للمتفوقين حتى لا يشعروا بالملل.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 4: GENERAL & PREP -->
+
+            <div class="question-card general bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-emerald-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-emerald-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: مما يتكون دفتر التحضير (خطة الدرس)؟</h3>
+                    <div class="bg-emerald-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-emerald-600 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <ol class="list-decimal list-inside grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <li><strong>البيانات الروتينية:</strong> (التاريخ، الحصة، الفصل).</li>
+                        <li><strong>عنوان الدرس.</strong></li>
+                        <li><strong>الأهداف السلوكية:</strong> (معرفي، مهاري، وجداني).</li>
+                        <li><strong>الوسائل التعليمية.</strong></li>
+                        <li><strong>استراتيجيات التدريس.</strong></li>
+                        <li><strong>التمهيد.</strong></li>
+                        <li><strong>عرض الدرس (المحتوى + الأنشطة).</strong></li>
+                        <li><strong>التقويم.</strong></li>
+                        <li><strong>الواجب المنزلي.</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="question-card general bg-white rounded-xl shadow-md overflow-hidden border-r-4 border-emerald-500 hover:shadow-lg transition-shadow duration-300">
+                <div class="p-5 cursor-pointer flex justify-between items-center bg-emerald-50/30" onclick="toggleAnswer(this)">
+                    <h3 class="text-lg font-bold text-gray-800">س: ما هي مراحل التربية العملية؟</h3>
+                    <div class="bg-emerald-100 p-1 rounded-full"><i data-lucide="chevron-down" class="text-emerald-600 w-5 h-5"></i></div>
+                </div>
+                <div class="answer-box bg-white p-6 border-t border-gray-100 text-gray-700 leading-relaxed">
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>مرحلة المشاهدة (الملاحظة):</strong> أول أسبوعين، تلاحظ المعلم كيف يدير الفصل ويشرح.</li>
+                        <li><strong>مرحلة المشاركة:</strong> تشرح جزءاً من الدرس بمساعدة المعلم.</li>
+                        <li><strong>مرحلة التدريس المنفرد:</strong> تتحمل مسؤولية الفصل كاملاً (تحضير وشرح وتقويم) لتقييم أدائك.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Developer Footer -->
+    <footer class="developer-footer mt-16 text-center p-6 border-t-4 border-indigo-500">
+        <div class="container mx-auto">
+            <p class="text-lg font-bold text-white mb-2">
+                <i data-lucide="code" class="inline-block w-5 h-5 ml-2 align-middle"></i>
+                تمت برمجة هذا الموقع بواسطة المبرمج: <span class="text-indigo-400">إسماعيل سيد</span>
+            </p>
+            <p class="text-sm text-gray-400">
+                <i data-lucide="heart" class="inline-block w-4 h-4 ml-1 align-middle text-red-500"></i>
+                الهدف: مساعدة الطلاب فقط لوجه الله
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Filter Function
+        function filterQuestions(category) {
+            const cards = document.querySelectorAll('.question-card');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            // Update Buttons Styles
+            btns.forEach(btn => {
+                const btnText = btn.textContent;
+                btn.className = 'tab-btn bg-white text-gray-700 px-5 py-2 rounded-full font-bold shadow-sm transition hover:bg-indigo-50 border border-gray-200 text-sm md:text-base'; // Reset
+                
+                if(btn.getAttribute('onclick').includes(category)) {
+                    // Active State
+                    if (category === 'lecture') {
+                        btn.className = 'tab-btn active bg-red-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-red-700 pulse-anim text-sm md:text-base';
+                    } else if (category === 'all') {
+                        btn.className = 'tab-btn active bg-indigo-600 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-indigo-700 text-sm md:text-base';
+                    } else {
+                        btn.className = 'tab-btn active bg-indigo-500 text-white px-5 py-2 rounded-full font-bold shadow-md transition hover:bg-indigo-600 text-sm md:text-base';
+                    }
+                }
+            });
+
+            // Show/Hide Cards
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle Answer Function
+        function toggleAnswer(header) {
+            const answerBox = header.nextElementSibling;
+            const icon = header.querySelector('svg');
+            
+            if (answerBox.classList.contains('show')) {
+                answerBox.classList.remove('show');
+                icon.style.transform = 'rotate(0deg)';
+                header.classList.remove('bg-opacity-100'); // Remove highlighting
+            } else {
+                // Optional: Close others
+                // document.querySelectorAll('.answer-box').forEach(box => box.classList.remove('show'));
+                // document.querySelectorAll('.question-card svg').forEach(ic => ic.style.transform = 'rotate(0deg)');
+
+                answerBox.classList.add('show');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
